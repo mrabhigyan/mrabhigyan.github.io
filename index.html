@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abhigyan Kumar Singh — AI Systems, Cloud TPU Kernels &amp; Sovereign Security</title>
+  <meta name="description" content="Abhigyan Kumar Singh — AI / ML, LLM Systems & Security Engineer. JAX/XLA & Pallas Cloud TPU Kernels (53.4x fewer HLO FLOPs), 47M Biomedical LLM Pre-Trained From Scratch (903.7M tokens), GRPO RL, EvalForge-MCP, and Founder at Indratos." />
+  <meta property="og:title" content="Abhigyan Kumar Singh — AI Systems, Cloud TPU Kernels &amp; Security" />
+  <meta property="og:description" content="Custom Pallas TPU kernels, StableHLO roofline profiling (53.4x FLOP reduction), 903.7M-token PyTorch LLM pre-training, <3 GB VRAM GRPO RL, Docker-sandboxed MCP verifiers, and Indratos sovereign security." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mrabhigyan.github.io/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23050814' stroke='url(%23g)' stroke-width='3'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23f8fafc' font-family='monospace' font-weight='800' font-size='25'%3EAK%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <canvas id="neural-canvas" aria-hidden="true"></canvas>
+  <div class="aurora aurora-1" aria-hidden="true"></div>
+  <div class="aurora aurora-2" aria-hidden="true"></div>
+  <div class="grid-mask" aria-hidden="true"></div>
+
+  <!-- FLOATING GLASS NAVBAR -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand" aria-label="Abhigyan Kumar Singh Home">
+        <span class="brand-mark">
+          <span class="brand-mark-inner">AK</span>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">Abhigyan Kumar Singh</span>
+          <span class="brand-role">LLM Systems · TPU Kernels · Security</span>
+        </span>
+      </a>
+
+      <nav class="nav-pill" aria-label="Primary Navigation">
+        <a href="#lab">Roofline Lab</a>
+        <a href="#systems">Systems</a>
+        <a href="#timeline">Journey</a>
+        <a href="#stack">Stack</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="topbar-right">
+        <span class="live-badge">
+          <span class="live-dot"></span>
+          Open to Frontier Roles
+        </span>
+        <a href="https://github.com/mrabhigyan" target="_blank" rel="noopener" class="btn btn-sm btn-glass" aria-label="GitHub Profile">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.1.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>@mrabhigyan</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- SPLIT EXECUTIVE HERO + INTERACTIVE LIVE KERNEL CONSOLE -->
+    <section class="hero container">
+      <div class="hero-grid">
+        <div class="hero-left">
+          <div class="hero-badges">
+            <span class="pill pill-cyan">Cloud TPU · JAX / XLA / Pallas</span>
+            <span class="pill pill-violet">903.7M-Token LLM Pre-Training</span>
+            <span class="pill pill-emerald">Founder @ Indratos</span>
+          </div>
+
+          <h1 class="hero-title">
+            Architecting <span class="text-gradient">High-Throughput LLM Kernels</span>,
+            Anti-Cheat RL Verifiers &amp; Sovereign Cyber Defense.
+          </h1>
+
+          <p class="hero-bio">
+            I engineer AI systems from silicon tile geometry up to zero-trust production perimeters —
+            spanning <strong>Cloud TPU Mosaic Pallas kernels</strong>, <strong>from-scratch PyTorch Transformers</strong>,
+            <strong>sub-3&nbsp;GB VRAM GRPO post-training</strong>, <strong>Docker-sandboxed MCP evaluation servers</strong>,
+            and autonomous security platforms at <a href="https://indratos.com" target="_blank" rel="noopener">Indratos</a>.
+          </p>
+
+          <div class="credential-strip">
+            <div class="cred-item">
+              <span class="cred-dot cred-cyan"></span>
+              <span><strong>ISI Kolkata</strong> · AI Research (Grade: <em>Excellent</em>)</span>
+            </div>
+            <div class="cred-item">
+              <span class="cred-dot cred-violet"></span>
+              <span><strong>IIT Indore</strong> · CSE Security Research</span>
+            </div>
+            <div class="cred-item">
+              <span class="cred-dot cred-emerald"></span>
+              <span><strong>BIT Mesra</strong> · B.Tech IT (7.98 CGPA)</span>
+            </div>
+          </div>
+
+          <div class="hero-cta">
+            <a href="#systems" class="btn btn-primary-glow">
+              <span>Explore Flagship Systems</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="https://colab.research.google.com/github/mrabhigyan/xla-pallas-perf-bench/blob/main/notebooks/Colab_TPU_v5e_Benchmark.ipynb" target="_blank" rel="noopener" class="btn btn-glass">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <span>Run Colab TPU Benchmark</span>
+            </a>
+            <a href="https://linkedin.com/in/abhigyan-kumar-singh-102455214" target="_blank" rel="noopener" class="btn btn-glass">
+              <span>LinkedIn &nearr;</span>
+            </a>
+            <button type="button" class="btn btn-copy" id="hero-copy-email" data-email="singhabhigyankumar@gmail.com">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span class="copy-label">Copy Email</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- LIVE INTERACTIVE KERNEL & VERIFIER TERMINAL -->
+        <div class="hero-right">
+          <div class="console-card spotlight-card">
+            <div class="console-bar">
+              <div class="traffic-dots" aria-hidden="true">
+                <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+              </div>
+              <div class="console-title">sys-telemetry // mrabhigyan</div>
+              <span class="console-status">VERIFIED</span>
+            </div>
+
+            <div class="console-tabs" role="tablist" aria-label="Interactive System Telemetry">
+              <button class="c-tab active" role="tab" aria-selected="true" data-cmd="mla">xla-mla</button>
+              <button class="c-tab" role="tab" aria-selected="false" data-cmd="pallas">pallas-tpu</button>
+              <button class="c-tab" role="tab" aria-selected="false" data-cmd="mcp">evalforge-mcp</button>
+              <button class="c-tab" role="tab" aria-selected="false" data-cmd="medslm">medslm-903m</button>
+            </div>
+
+            <pre class="console-body" id="console-body" aria-live="polite"></pre>
+
+            <div class="console-footer">
+              <span>Click any module tab above to inspect live HLO / AST telemetry</span>
+              <a href="https://github.com/mrabhigyan" target="_blank" rel="noopener">7 Public Repos &nearr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 BENTO TELEMETRY TILES -->
+      <div class="telemetry-strip">
+        <div class="tele-card spotlight-card">
+          <div class="tele-top">
+            <span class="tele-num" data-target="53.4" data-suffix="×">53.4×</span>
+            <span class="tele-tag tag-c">XLA HLO</span>
+          </div>
+          <div class="tele-title">Fewer Decode FLOPs</div>
+          <div class="tele-sub">4.34 &rarr; 0.081 GFLOPs via MLA W<sup>UK</sup>/W<sup>UV</sup> absorption (up to 29.2× faster)</div>
+        </div>
+
+        <div class="tele-card spotlight-card">
+          <div class="tele-top">
+            <span class="tele-num">903.7M</span>
+            <span class="tele-tag tag-v">CUDA BF16</span>
+          </div>
+          <div class="tele-title">Tokens Pre-Trained</div>
+          <div class="tele-sub">47M LLaMA &amp; MLA from scratch in 5.7h on an 8 GB GPU (16.17 PPL)</div>
+        </div>
+
+        <div class="tele-card spotlight-card">
+          <div class="tele-top">
+            <span class="tele-num" data-target="6.4" data-suffix="×">6.4×</span>
+            <span class="tele-tag tag-c">KV Cache</span>
+          </div>
+          <div class="tele-title">Latent Cache Compression</div>
+          <div class="tele-sub">1,024 &rarr; 160 floats/tok/layer (128 latent + 32 decoupled RoPE)</div>
+        </div>
+
+        <div class="tele-card spotlight-card">
+          <div class="tele-top">
+            <span class="tele-num" data-target="3.5" data-suffix="×">3.5×</span>
+            <span class="tele-tag tag-e">GRPO RL</span>
+          </div>
+          <div class="tele-title">Fewer Silent VLM Errors</div>
+          <div class="tele-sub">Dual-adapter GRPO under 3 GB VRAM (83.1% clinical accuracy)</div>
+        </div>
+
+        <div class="tele-card spotlight-card">
+          <div class="tele-top">
+            <span class="tele-num">26/26</span>
+            <span class="tele-tag tag-a">AST Gate</span>
+          </div>
+          <div class="tele-title">Reward Hacks Blocked</div>
+          <div class="tele-sub">100% caught across Docker-sandboxed MCP &amp; Pallas kernel rubrics</div>
+        </div>
+
+        <div class="tele-card spotlight-card">
+          <div class="tele-top">
+            <span class="tele-num">0 KB</span>
+            <span class="tele-tag tag-e">Air-Gap</span>
+          </div>
+          <div class="tele-title">Client Payload Exfiltration</div>
+          <div class="tele-sub">CSP Trusted Types + Playwright air-gap verified on Indratos &amp; Velmask</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE ROOFLINE & MLA SIMULATOR LAB -->
+    <section id="lab" class="section container">
+      <div class="section-head">
+        <div>
+          <span class="kicker">// 01 · INTERACTIVE HARDWARE &amp; MODEL TELEMETRY LAB</span>
+          <h2>Roofline Explorer &amp; Live MLA Serving Simulator</h2>
+        </div>
+        <div class="suite-tabs" role="tablist" aria-label="Telemetry Suites">
+          <button class="suite-btn active" role="tab" aria-selected="true" data-suite="tpu">JAX / XLA &amp; Pallas TPU</button>
+          <button class="suite-btn" role="tab" aria-selected="false" data-suite="slm">47M LLM Ablation</button>
+          <button class="suite-btn" role="tab" aria-selected="false" data-suite="rl">GRPO RL &amp; MCP Sandbox</button>
+        </div>
+      </div>
+
+      <div class="lab-grid">
+        <!-- Left: Dynamic Bar Visualizer -->
+        <div class="lab-bench spotlight-card" id="bench-panel"></div>
+
+        <!-- Right: Interactive Real-Time MLA KV & HLO FLOP Calculator -->
+        <div class="lab-sim spotlight-card">
+          <div class="sim-header">
+            <span class="pill pill-cyan">Interactive Calculator</span>
+            <h3>MLA Matrix-Absorption Roofline Simulator</h3>
+            <p>Drag batch size &amp; sequence length to compute live BF16 KV-cache footprint and XLA decode FLOP savings (8-head MedSLM-MLA geometry).</p>
+          </div>
+
+          <div class="sim-controls">
+            <label class="slider-group">
+              <div class="slider-top">
+                <span>Batch Size (<code>B</code>)</span>
+                <strong id="val-batch">16</strong>
+              </div>
+              <input type="range" id="sim-batch" min="1" max="64" step="1" value="16" />
+            </label>
+
+            <label class="slider-group">
+              <div class="slider-top">
+                <span>Cached Context Length (<code>S</code>)</span>
+                <strong id="val-seq">2,048 tokens</strong>
+              </div>
+              <input type="range" id="sim-seq" min="512" max="32768" step="512" value="2048" />
+            </label>
+          </div>
+
+          <div class="sim-results">
+            <div class="sim-stat-box">
+              <span class="sim-stat-label">KV Cache (12 Layers, BF16)</span>
+              <div class="sim-compare">
+                <span class="sim-bad" id="sim-kv-std">805.3 MB</span>
+                <span class="sim-arrow">&rarr;</span>
+                <span class="sim-good" id="sim-kv-mla">125.8 MB</span>
+              </div>
+              <span class="sim-badge">6.40× HBM Saved</span>
+            </div>
+
+            <div class="sim-stat-box">
+              <span class="sim-stat-label">Single-Step Decode XLA FLOPs</span>
+              <div class="sim-compare">
+                <span class="sim-bad" id="sim-flop-naive">8.68 GFLOPs</span>
+                <span class="sim-arrow">&rarr;</span>
+                <span class="sim-good" id="sim-flop-abs">0.162 GFLOPs</span>
+              </div>
+              <span class="sim-badge" id="sim-flop-ratio">53.4× Fewer FLOPs</span>
+            </div>
+
+            <div class="sim-stat-box full-span">
+              <div class="sim-floor-row">
+                <div>
+                  <span class="sim-stat-label">Cloud TPU v6e-1 Trillium HBM Roofline Floor</span>
+                  <div class="sim-floor-val" id="sim-tpu-floor">41.9 µs / token step</div>
+                </div>
+                <span class="regime-chip">HBM_MEMORY_BOUND</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENTO FLAGSHIP SYSTEMS -->
+    <section id="systems" class="section container">
+      <div class="section-head">
+        <div>
+          <span class="kicker">// 02 · PRODUCTION PLATFORMS &amp; OPEN-SOURCE REPOSITORIES</span>
+          <h2>Flagship Engineering Systems</h2>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Filter engineering systems">
+          <button class="f-btn active" data-filter="all">All Systems (7)</button>
+          <button class="f-btn" data-filter="kernels">TPU &amp; LLM Pre-Training</button>
+          <button class="f-btn" data-filter="evals">RL, MCP &amp; Agents</button>
+          <button class="f-btn" data-filter="security">Security &amp; Platforms</button>
+        </div>
+      </div>
+
+      <div class="bento-grid" id="projects-grid">
+        <!-- 1. SPOTLIGHT FULL-WIDTH SPLIT CARD: XLA-Pallas-Perf-Bench -->
+        <article class="bento-card span-12 spotlight-card featured-split" data-cats="kernels evals">
+          <div class="feat-content">
+            <div class="card-meta">
+              <span class="badge badge-cyan">CLOUD TPU MOSAIC · JAX / XLA · STABLEHLO</span>
+              <div class="ext-links">
+                <a href="https://colab.research.google.com/github/mrabhigyan/xla-pallas-perf-bench/blob/main/notebooks/Colab_TPU_v5e_Benchmark.ipynb" target="_blank" rel="noopener">Colab TPU &nearr;</a>
+                <a href="https://github.com/mrabhigyan/xla-pallas-perf-bench" target="_blank" rel="noopener">GitHub &nearr;</a>
+              </div>
+            </div>
+            <h3>XLA-Pallas-Perf-Bench — Cloud TPU Kernels, StableHLO Roofline &amp; Adversarial Verifiers</h3>
+            <p>
+              Low-level TPU kernel &amp; compiler benchmark featuring custom <code>(8, 128)</code>-aligned
+              <code>pl.pallas_call</code> <code>BlockSpec</code> VMEM kernels (FP32-accumulated <strong>Fused RMSNorm</strong>
+              at <code>0.00e+00</code> BF16 error and parallel 2D VREG-accumulated <strong>Causal FlashAttention</strong>
+              at <code>5.96e-7</code> error without quadratic HBM score matrices) plus <strong>DeepSeek-V2 MLA
+              matrix-absorbed JAX JIT decode</strong> cutting compiled XLA HLO FLOPs by <strong>53.4×</strong> and
+              synchronized wall-clock latency by <strong>10.8×–29.2×</strong>.
+            </p>
+            <ul class="bullet-list">
+              <li><strong>StableHLO &amp; Roofline Analyzer:</strong> Extracts HLO fusion/collective ops, <code>cost_analysis()</code> FLOP/Byte arithmetic intensity against TPU <code>v5e</code>/<code>v5p</code>/<code>v6e</code> ridge points, Perfetto traces, and re-JIT cache-miss counts.</li>
+              <li><strong>6 Adversarial LLM Kernel Verifiers (18 Runs):</strong> Catches missing <code>block_until_ready()</code> async timing bugs, dynamic-slice re-JIT thrashing, online-softmax <code>NaN</code>s, and redundant SPMD <code>lax.all_gather</code> collectives while blocking <strong>6/6</strong> AST cheats.</li>
+            </ul>
+            <div class="tag-row">
+              <span>JAX 0.12</span><span>XLA StableHLO</span><span>Pallas BlockSpec</span><span>Cloud TPU v5e / v6e</span><span>SPMD lax.psum</span>
+            </div>
+          </div>
+
+          <div class="feat-diagram" aria-hidden="true">
+            <svg viewBox="0 0 420 270" class="arch-svg">
+              <defs>
+                <linearGradient id="tpuGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.22"/>
+                  <stop offset="100%" stop-color="#6366f1" stop-opacity="0.14"/>
+                </linearGradient>
+              </defs>
+              <rect x="6" y="6" width="408" height="258" rx="14" fill="#070c1a" stroke="#1e293b" stroke-width="1.5"/>
+              <text x="22" y="30" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">CLOUD TPU MOSAIC PIPELINE · HBM &harr; VMEM &harr; VREG/MXU</text>
+
+              <!-- HBM Box -->
+              <rect x="22" y="46" width="112" height="148" rx="9" fill="#0c1528" stroke="#334155"/>
+              <text x="78" y="68" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" text-anchor="middle">TPU HBM</text>
+              <rect x="32" y="80" width="92" height="32" rx="5" fill="#111d36" stroke="#38bdf8" stroke-opacity="0.45"/>
+              <text x="78" y="95" fill="#e2e8f0" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">Compressed MLA</text>
+              <text x="78" y="106" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">128c + 32pe (6.4×)</text>
+              <rect x="32" y="122" width="92" height="58" rx="5" fill="#111d36" stroke="#818cf8" stroke-opacity="0.45"/>
+              <text x="78" y="142" fill="#e2e8f0" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">Q, K, V Streams</text>
+              <text x="78" y="156" fill="#a5b4fc" font-family="JetBrains Mono, monospace" font-size="8.3" text-anchor="middle">No O(S²) Scores</text>
+              <text x="78" y="170" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="8.3" text-anchor="middle">7.8× Fewer Bytes</text>
+
+              <!-- DMA Arrows -->
+              <path d="M138 118 L166 118" stroke="#38bdf8" stroke-width="2" stroke-dasharray="3 3"/>
+              <polygon points="166,114 173,118 166,122" fill="#38bdf8"/>
+              <text x="155" y="109" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="8" text-anchor="middle">DMA</text>
+
+              <!-- VMEM / BlockSpec Box -->
+              <rect x="175" y="46" width="114" height="148" rx="9" fill="url(#tpuGrad)" stroke="#38bdf8" stroke-opacity="0.6"/>
+              <text x="232" y="68" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" text-anchor="middle">VMEM SRAM</text>
+              <rect x="186" y="80" width="92" height="44" rx="5" fill="#091224" stroke="#38bdf8" stroke-opacity="0.4"/>
+              <text x="232" y="98" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" text-anchor="middle">pl.BlockSpec</text>
+              <text x="232" y="113" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">(8, 128) Aligned</text>
+              <rect x="186" y="134" width="92" height="46" rx="5" fill="#091224" stroke="#34d399" stroke-opacity="0.45"/>
+              <text x="232" y="152" fill="#e2e8f0" font-family="JetBrains Mono, monospace" font-size="8.8" text-anchor="middle">Online Softmax</text>
+              <text x="232" y="167" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="8.3" text-anchor="middle">(m_i, l_i) in FP32</text>
+
+              <!-- Arrow to MXU -->
+              <path d="M292 118 L312 118" stroke="#34d399" stroke-width="2"/>
+              <polygon points="312,114 319,118 312,122" fill="#34d399"/>
+
+              <!-- MXU / Verifier Box -->
+              <rect x="321" y="46" width="77" height="148" rx="9" fill="#0c1528" stroke="#10b981" stroke-opacity="0.6"/>
+              <text x="359" y="68" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" text-anchor="middle">MXU / VPU</text>
+              <text x="359" y="96" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="12" font-weight="800" text-anchor="middle">53.4×</text>
+              <text x="359" y="110" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="8" text-anchor="middle">FLOP Cut</text>
+              <line x1="331" y1="124" x2="388" y2="124" stroke="#1e293b"/>
+              <text x="359" y="146" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="800" text-anchor="middle">29.2×</text>
+              <text x="359" y="160" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="8" text-anchor="middle">Speedup</text>
+              <text x="359" y="181" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="700" text-anchor="middle">6/6 Rubric</text>
+
+              <!-- Bottom Status Bar -->
+              <rect x="22" y="210" width="376" height="36" rx="7" fill="#0b1325" stroke="#1e293b"/>
+              <text x="210" y="232" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="9.3" text-anchor="middle">StableHLO cost_analysis()  ·  jax.profiler  ·  AST Anti-Cheat</text>
+            </svg>
+          </div>
+        </article>
+
+        <!-- 2. MedSLM -->
+        <article class="bento-card span-6 spotlight-card" data-cats="kernels">
+          <div class="card-meta">
+            <span class="badge badge-violet">PYTORCH · CUDA BF16 · 903.7M TOKENS</span>
+            <div class="ext-links">
+              <a href="https://github.com/mrabhigyan/Medical_SLM" target="_blank" rel="noopener">GitHub &nearr;</a>
+            </div>
+          </div>
+          <h3>MedSLM — 47M Biomedical Language Model From Scratch</h3>
+          <p>
+            Pre-trained parameter-matched 47M decoder-only Transformers from random initialization across
+            <strong>903.7M deduplicated PubMed &amp; PMC tokens</strong> in 5.7 GPU-hours on an 8 GB GPU via memory-mapped
+            <code>uint16</code> streaming and a custom <code>16,384</code>-vocab biomedical BPE tokenizer
+            (<strong>4.69 vs. 4.58 chars/token</strong> over GPT-2 at 3× smaller vocabulary).
+          </p>
+          <ul class="bullet-list">
+            <li><strong>250M-Token Architecture Ablation:</strong> LLaMA (RMSNorm, RoPE, SwiGLU) beat GPT-2 on <strong>96.1% of 29,976 test windows</strong> (<code>20.41</code> vs. <code>22.11</code> PPL; <code>16.17</code> PPL at 903.7M), while DeepSeek-V2 MLA compressed real KV cache <strong>6.4×</strong>.</li>
+            <li><strong>Decontaminated PubMedQA:</strong> Fine-tuned to <strong>66.8% accuracy</strong> (<strong>66.9%</strong> clean holdout after 13-gram pre-training overlap audit).</li>
+          </ul>
+          <div class="tag-row">
+            <span>PyTorch</span><span>CUDA / BF16</span><span>RoPE &amp; SwiGLU</span><span>DeepSeek-V2 MLA</span><span>16k BPE</span>
+          </div>
+        </article>
+
+        <!-- 3. EvalForge-MCP -->
+        <article class="bento-card span-6 spotlight-card" data-cats="evals security">
+          <div class="card-meta">
+            <span class="badge badge-amber">MCP JSON-RPC 2.0 · DOCKER SANDBOX</span>
+            <div class="ext-links">
+              <a href="https://github.com/mrabhigyan/evalforge-mcp" target="_blank" rel="noopener">GitHub &nearr;</a>
+            </div>
+          </div>
+          <h3>EvalForge-MCP — Sandboxed Agent Benchmark &amp; Anti-Cheat Verifier</h3>
+          <p>
+            Production <strong>Model Context Protocol (FastMCP)</strong> server exposing <strong>6 schema-validated coding-agent tools</strong>
+            (holdout-isolated file reader, AST symbol indexer, atomic unified-diff patcher with rollback, sandboxed test runner)
+            plus a multi-turn <strong>Gemini, Claude, and OpenAI</strong> rollout driver exporting SFT/GRPO JSONL trajectories.
+          </p>
+          <ul class="bullet-list">
+            <li><strong>Air-Gapped Container Isolation:</strong> Executes untrusted agent patches inside <code>--network=none</code>, read-only rootfs, 256 MB RAM / 64-PID Docker containers (~28 ms mean verification latency).</li>
+            <li><strong>3-Stage Anti-Reward-Hacking Gate:</strong> SHA-256 test locks + <strong>17 Python AST rules</strong> (catching <code>__eq__</code> spoofing &amp; <code>sys._getframe</code> stack snooping) + hidden holdouts blocking <strong>100% (20/20)</strong> of cheats across 60 runs.</li>
+          </ul>
+          <div class="tag-row">
+            <span>FastMCP</span><span>Docker Cgroups</span><span>Python AST</span><span>Asyncio</span><span>RL JSONL Rollouts</span>
+          </div>
+        </article>
+
+        <!-- 4. Indratos & Velmask -->
+        <article class="bento-card span-6 spotlight-card" data-cats="security">
+          <div class="card-meta">
+            <span class="badge badge-emerald">SOVEREIGN CYBER DEFENSE · ZERO-TRUST</span>
+            <div class="ext-links">
+              <a href="https://indratos.com" target="_blank" rel="noopener">indratos.com &nearr;</a>
+              <a href="https://velmask.com/tools/" target="_blank" rel="noopener">Velmask Tools &nearr;</a>
+              <a href="https://github.com/mrabhigyan/velmask-privacy-tools" target="_blank" rel="noopener">GitHub &nearr;</a>
+            </div>
+          </div>
+          <h3>Indratos &amp; Velmask Privacy Suite — Zero-Exfiltration Security Stack</h3>
+          <p>
+            Autonomous security &amp; developer privacy ecosystem spanning <strong>Indratos</strong>
+            (<a href="https://indratos.com" target="_blank" rel="noopener">indratos.com</a> — agentless external attack-surface discovery,
+            CSP firewalling, and Ed25519 compliance attestations) and <strong>Velmask Privacy Suite</strong>
+            (<a href="https://velmask.com/tools/" target="_blank" rel="noopener">velmask.com/tools</a> — 10+ offline client-side AI PII-Redaction,
+            JWT, hashing, and EXIF/GPS sanitization tools).
+          </p>
+          <ul class="bullet-list">
+            <li><strong>Provable Zero-Network Air Gap:</strong> Locked down via zero-inline <code>CSP: Trusted Types; connect-src 'none'</code>, TLS 1.3, and automated <strong>Playwright</strong> zero-exfiltration E2E tests.</li>
+            <li><strong>Hardware-Backed Identity &amp; Voice:</strong> Android Hardware Keystore identity + short-lived TURN relay credentials preventing peer-to-peer WebRTC STUN IP leaks.</li>
+          </ul>
+          <div class="tag-row">
+            <span>TypeScript</span><span>CSP Trusted Types</span><span>Playwright E2E</span><span>Android Keystore</span><span>WebRTC TURN</span>
+          </div>
+        </article>
+
+        <!-- 5. Prescription OCR & GRPO RL -->
+        <article class="bento-card span-6 spotlight-card" data-cats="evals kernels">
+          <div class="card-meta">
+            <span class="badge badge-cyan">LORA / PEFT · GRPO RL · CLINICAL VLMS</span>
+            <div class="ext-links">
+              <a href="https://github.com/mrabhigyan/prescription-ocr-rl" target="_blank" rel="noopener">GitHub &nearr;</a>
+            </div>
+          </div>
+          <h3>Prescription OCR &amp; Clinical RL — Asymmetric Safety Post-Training</h3>
+          <p>
+            Handwritten medicine recognition engineered around <strong>asymmetric clinical risk</strong>
+            (penalizing silent valid-drug substitutions 3× harder than non-word typos caught by pharmacists),
+            benchmarking EasyOCR, Qwen2.5-VL-3B (exposing VLM dosage hallucinations), and TrOCR-Large across in-domain and OOV drugs.
+          </p>
+          <ul class="bullet-list">
+            <li><strong>7-Attack Reward Red-Teaming:</strong> Uncovered and patched a 1-character boundary-evasion reward exploit prior to RL optimization.</li>
+            <li><strong>Sub-3 GB VRAM Dual-Adapter GRPO:</strong> Shared base weights across policy &amp; reference LoRA adapters with chunked backward passes, reaching <strong>83.1% accuracy</strong> and <strong>3.5× fewer silent wrong-drug errors (18.6% &rarr; 5.3%)</strong>.</li>
+          </ul>
+          <div class="tag-row">
+            <span>TrOCR-Large</span><span>Dual-Adapter GRPO</span><span>LoRA / PEFT</span><span>Qwen2.5-VL</span><span>Reward Red-Teaming</span>
+          </div>
+        </article>
+
+        <!-- 6. MediAgent -->
+        <article class="bento-card span-6 spotlight-card" data-cats="evals security">
+          <div class="card-meta">
+            <span class="badge badge-violet">LANGGRAPH · FASTAPI · MULTIMODAL RAG</span>
+            <div class="ext-links">
+              <a href="https://github.com/mrabhigyan/Medical-Agentic-Bot" target="_blank" rel="noopener">GitHub &nearr;</a>
+            </div>
+          </div>
+          <h3>MediAgent — Stateful Multimodal Agentic RAG Service</h3>
+          <p>
+            Stateful <strong>LangGraph</strong> (<code>StateGraph</code> + <code>SqliteSaver</code>) workflow orchestrating
+            SHA-256 deduplicated PyMuPDF ingestion, 768-dim Pinecone Serverless vector search, confidence-gated Tavily live
+            fallback (<code>score &lt; 0.62</code>), and Gemini Vision &amp; Audio FastAPI endpoints secured with constant-time
+            <code>hmac.compare_digest</code> Bearer authentication and prompt-injection guardrails.
+          </p>
+          <div class="tag-row">
+            <span>LangGraph</span><span>FastAPI</span><span>Pydantic</span><span>Pinecone Serverless</span><span>Gemini Vision/Audio</span>
+          </div>
+        </article>
+
+        <!-- 7. Alien First Contact -->
+        <article class="bento-card span-6 spotlight-card" data-cats="evals kernels">
+          <div class="card-meta">
+            <span class="badge badge-emerald">MULTI-AGENT RL · EMERGENT GRAMMAR</span>
+            <div class="ext-links">
+              <a href="https://github.com/mrabhigyan/alien-first-contact" target="_blank" rel="noopener">GitHub &nearr;</a>
+            </div>
+          </div>
+          <h3>Alien First Contact — Multi-Agent Emergent Compositional Syntax</h3>
+          <p>
+            Referential signaling laboratory where two isolated agents invent a shared vocabulary and compositional grammar
+            from scratch with zero pre-agreed symbols, evaluating zero-shot generalization on unseen attribute combinations
+            and cross-dialect intelligibility between LLM agents (~20 games) and PyTorch neural networks (~15,000 games).
+          </p>
+          <div class="tag-row">
+            <span>Multi-Agent Systems</span><span>PyTorch</span><span>Emergent Communication</span><span>SQLite</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- GLOWING VERTICAL TIMELINE -->
+    <section id="timeline" class="section container">
+      <span class="kicker">// 03 · EXPERIENCE &amp; ACADEMIC CREDENTIALS</span>
+      <h2>Engineering &amp; Research Journey</h2>
+
+      <div class="v-timeline">
+        <div class="v-node">
+          <div class="v-dot"></div>
+          <div class="v-card spotlight-card">
+            <div class="v-head">
+              <div>
+                <h3>Founding AI &amp; Software Engineer · <a href="https://indratos.com" target="_blank" rel="noopener">Indratos</a></h3>
+                <div class="v-org">Indratos Security Systems &amp; <a href="https://velmask.com/tools/" target="_blank" rel="noopener">Velmask Privacy Suite</a> (Independent AI R&amp;D · Registered Nov 2026)</div>
+              </div>
+              <div class="v-right">
+                <span class="v-date">Jul 2023 – Present</span>
+                <span class="v-loc">Remote, India</span>
+              </div>
+            </div>
+            <p>
+              Engineered zero-dependency external security diagnostics (<a href="https://indratos.com" target="_blank" rel="noopener">indratos.com</a>),
+              10+ client-side AI PII-redaction and cryptographic utilities (<a href="https://velmask.com/tools/" target="_blank" rel="noopener">velmask.com/tools</a>)
+              verified via Playwright zero-exfiltration E2E suites, Android Hardware Keystore + TURN-relayed WebRTC voice infrastructure,
+              and open-source PyTorch, JAX/XLA/Pallas, GRPO RL, and MCP evaluation systems.
+            </p>
+          </div>
+        </div>
+
+        <div class="v-node">
+          <div class="v-dot"></div>
+          <div class="v-card spotlight-card">
+            <div class="v-head">
+              <div>
+                <h3>Machine Learning &amp; AI Research Intern · Indian Statistical Institute (ISI), Kolkata</h3>
+                <div class="v-org">IDEAS — Technology Innovation Hub (TIH) · <strong>Performance Grade: Excellent</strong> · <code>IDEAS-TIH/INTERN/2026/2191</code></div>
+              </div>
+              <div class="v-right">
+                <span class="v-date">Sep 2026 – Nov 2026</span>
+                <span class="v-loc">Kolkata, India</span>
+              </div>
+            </div>
+            <p>
+              Completed intensive training across LLMs, Deep Learning, Reinforcement Learning, Agentic AI, Computer Vision, AIOps, and AWS;
+              individually built a 16 GB RAM streaming PubMed/PMC deduplication pipeline (903.7M clean tokens), trained a custom 16,384-vocab
+              biomedical BPE tokenizer, and ablated 47M GPT-2, LLaMA, and DeepSeek-V2 MLA Transformers from scratch.
+            </p>
+          </div>
+        </div>
+
+        <div class="v-node">
+          <div class="v-dot"></div>
+          <div class="v-card spotlight-card">
+            <div class="v-head">
+              <div>
+                <h3>Network &amp; Web Application Security Research Intern · Indian Institute of Technology (IIT) Indore</h3>
+                <div class="v-org">Department of Computer Science &amp; Engineering · Mentor: Dr. Neminath Hubballi</div>
+              </div>
+              <div class="v-right">
+                <span class="v-date">Jul 2021 – Sep 2021</span>
+                <span class="v-loc">Indore, India</span>
+              </div>
+            </div>
+            <p>
+              Conducted web application vulnerability assessments reproducing Cross-Site Scripting (XSS) bypasses and brute-force
+              authentication exploits, implementing defensive output encoding, strict input allowlisting, and sliding-window rate limiting.
+            </p>
+          </div>
+        </div>
+
+        <div class="v-node">
+          <div class="v-dot"></div>
+          <div class="v-card spotlight-card">
+            <div class="v-head">
+              <div>
+                <h3>Bachelor of Technology (B.Tech) in Information Technology · Birla Institute of Technology (BIT), Mesra</h3>
+                <div class="v-org"><strong>CGPA: 7.98 / 10.0</strong></div>
+              </div>
+              <div class="v-right">
+                <span class="v-date">Aug 2019 – May 2023</span>
+                <span class="v-loc">Ranchi, India</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNICAL ARSENAL -->
+    <section id="stack" class="section container">
+      <span class="kicker">// 04 · TECHNICAL ARSENAL</span>
+      <h2>Core Engineering Stack</h2>
+
+      <div class="arsenal-grid">
+        <div class="arsenal-card spotlight-card">
+          <div class="arsenal-icon icon-cyan">01</div>
+          <h3>Kernels, Compilers &amp; LLM Pre-Training</h3>
+          <p>PyTorch (CUDA, BF16, Memmap Streaming), JAX, XLA (StableHLO / HLO Roofline Profiling, <code>jax.profiler</code>, SPMD Collectives), Pallas (Cloud TPU <code>BlockSpec</code> &amp; VMEM Kernels), RoPE, RMSNorm, SwiGLU, DeepSeek-V2 MLA Matrix Absorption, FlashAttention, KV Cache, Custom BPE Tokenizers</p>
+        </div>
+
+        <div class="arsenal-card spotlight-card">
+          <div class="arsenal-icon icon-violet">02</div>
+          <h3>RL Post-Training, MCP &amp; Evaluation</h3>
+          <p>Supervised Fine-Tuning (SFT), LoRA / QLoRA / PEFT, Group Relative Policy Optimization (GRPO), RLHF &amp; Reward Red-Teaming, Model Context Protocol (MCP / FastMCP JSON-RPC 2.0), Deterministic Kernel &amp; Code Verifiers, Python AST Anti-Reward-Hacking, 13-Gram Decontamination, LangGraph, RAG, VLMs</p>
+        </div>
+
+        <div class="arsenal-card spotlight-card">
+          <div class="arsenal-icon icon-emerald">03</div>
+          <h3>Systems Languages &amp; Full-Stack Architecture</h3>
+          <p>Python (Asyncio, AST, Typing), C++, C, TypeScript, JavaScript (ES6+), SQL (PostgreSQL, SQLite), FastAPI, RESTful APIs, Pydantic, Next.js, React.js, Tailwind CSS, Node.js, WebRTC (TURN/STUN Relays)</p>
+        </div>
+
+        <div class="arsenal-card spotlight-card">
+          <div class="arsenal-icon icon-amber">04</div>
+          <h3>Sandboxing, Cloud &amp; Zero-Trust Security</h3>
+          <p>Docker (Cgroups, Read-Only Rootfs, Air-Gapped Sandboxes), GitHub Actions CI/CD, Google Cloud TPU, AWS, Linux, Bash, Pytest, Unittest, Playwright E2E, Pinecone, OWASP, CSP Trusted Types, Constant-Time HMAC Auth, Android Hardware Keystore</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMAND-CENTER CONTACT CTA -->
+    <section id="contact" class="section container">
+      <div class="contact-banner spotlight-card">
+        <div>
+          <span class="kicker">// 05 · DIRECT COLLABORATION</span>
+          <h2>Ready to Ship Frontier AI, Kernel &amp; Security Systems.</h2>
+          <p>Available full-time (40+ hrs/week, Remote) for LLM performance engineering, RL post-training &amp; evaluation infrastructure, and high-reliability backend systems.</p>
+        </div>
+        <div class="contact-actions">
+          <a href="mailto:singhabhigyankumar@gmail.com" class="btn btn-primary-glow">
+            <span>singhabhigyankumar@gmail.com</span>
+          </a>
+          <button type="button" class="btn btn-glass" id="footer-copy-email" data-email="singhabhigyankumar@gmail.com">
+            <span class="copy-label">Copy Email Address</span>
+          </button>
+          <a href="https://github.com/mrabhigyan" target="_blank" rel="noopener" class="btn btn-glass">GitHub · @mrabhigyan &nearr;</a>
+          <a href="https://linkedin.com/in/abhigyan-kumar-singh-102455214" target="_blank" rel="noopener" class="btn btn-glass">LinkedIn &nearr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Abhigyan Kumar Singh</strong> · Built from first principles · Zero trackers
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/mrabhigyan" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com/in/abhigyan-kumar-singh-102455214" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://indratos.com" target="_blank" rel="noopener">Indratos</a>
+        <a href="https://velmask.com/tools/" target="_blank" rel="noopener">Velmask Tools</a>
+        <a href="mailto:singhabhigyankumar@gmail.com">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
