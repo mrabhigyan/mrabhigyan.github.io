@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Abhigyan Kumar Singh — AI Systems, Cloud TPU Kernels &amp; Sovereign Security</title>
-  <meta name="description" content="Abhigyan Kumar Singh — AI / ML, LLM Systems & Security Engineer. JAX/XLA & Pallas Cloud TPU Kernels (53.4x fewer HLO FLOPs), 47M Biomedical LLM Pre-Trained From Scratch (903.7M tokens), GRPO RL, EvalForge-MCP, and Founder at Indratos." />
-  <meta property="og:title" content="Abhigyan Kumar Singh — AI Systems, Cloud TPU Kernels &amp; Security" />
-  <meta property="og:description" content="Custom Pallas TPU kernels, StableHLO roofline profiling (53.4x FLOP reduction), 903.7M-token PyTorch LLM pre-training, <3 GB VRAM GRPO RL, Docker-sandboxed MCP verifiers, and Indratos sovereign security." />
+  <title>Abhigyan Kumar Singh — AI Systems, Cloud TPU Kernels, Rust &amp; Sovereign Security</title>
+  <meta name="description" content="Abhigyan Kumar Singh — AI / ML, Systems & Backend Software Engineer. JAX/XLA & Pallas Cloud TPU Kernels (53.4x fewer HLO FLOPs), 47M Biomedical LLM Pre-Trained From Scratch (903.7M tokens), Post-Quantum Rust/WASM Smart Contracts, comma.ai Open-Source, and Founder at Indratos." />
+  <meta property="og:title" content="Abhigyan Kumar Singh — AI Systems, Cloud TPU Kernels, Rust &amp; Security" />
+  <meta property="og:description" content="Custom Pallas TPU kernels (53.4x FLOP reduction), 903.7M-token PyTorch LLM pre-training, no_std Rust FIPS 204 ML-DSA-65 WASM contracts, comma.ai MISRA C safety fuzzing, and Indratos sovereign security." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://mrabhigyan.github.io/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -30,7 +30,7 @@
         </span>
         <span class="brand-copy">
           <span class="brand-name">Abhigyan Kumar Singh</span>
-          <span class="brand-role">LLM Systems · TPU Kernels · Security</span>
+          <span class="brand-role">LLM Systems · TPU Kernels · Rust · Security</span>
         </span>
       </a>
 
@@ -62,19 +62,19 @@
         <div class="hero-left">
           <div class="hero-badges">
             <span class="pill pill-cyan">Cloud TPU · JAX / XLA / Pallas</span>
-            <span class="pill pill-violet">903.7M-Token LLM Pre-Training</span>
+            <span class="pill pill-violet">Rust Post-Quantum WASM · MISRA C</span>
             <span class="pill pill-emerald">Founder @ Indratos</span>
           </div>
 
           <h1 class="hero-title">
             Architecting <span class="text-gradient">High-Throughput LLM Kernels</span>,
-            Anti-Cheat RL Verifiers &amp; Sovereign Cyber Defense.
+            Post-Quantum Rust Systems &amp; Anti-Cheat Verifiers.
           </h1>
 
           <p class="hero-bio">
-            I engineer AI systems from silicon tile geometry up to zero-trust production perimeters —
-            spanning <strong>Cloud TPU Mosaic Pallas kernels</strong>, <strong>from-scratch PyTorch Transformers</strong>,
-            <strong>sub-3&nbsp;GB VRAM GRPO post-training</strong>, <strong>Docker-sandboxed MCP evaluation servers</strong>,
+            I engineer AI and systems software from silicon tile geometry up to zero-trust cryptographic perimeters —
+            spanning <strong>Cloud TPU Mosaic Pallas kernels</strong>, <strong>from-scratch 903.7M-token PyTorch Transformers</strong>,
+            <strong><code>no_std</code> Rust FIPS&nbsp;204 Post-Quantum WASM contracts</strong>, <strong>upstream <code>comma.ai</code> CAN-bus safety fuzzers</strong>,
             and autonomous security platforms at <a href="https://indratos.com" target="_blank" rel="noopener">Indratos</a>.
           </p>
 
@@ -126,6 +126,7 @@
             <div class="console-tabs" role="tablist" aria-label="Interactive System Telemetry">
               <button class="c-tab active" role="tab" aria-selected="true" data-cmd="mla">xla-mla</button>
               <button class="c-tab" role="tab" aria-selected="false" data-cmd="pallas">pallas-tpu</button>
+              <button class="c-tab" role="tab" aria-selected="false" data-cmd="rust">quasar-rust</button>
               <button class="c-tab" role="tab" aria-selected="false" data-cmd="mcp">evalforge-mcp</button>
               <button class="c-tab" role="tab" aria-selected="false" data-cmd="medslm">medslm-903m</button>
             </div>
@@ -133,8 +134,8 @@
             <pre class="console-body" id="console-body" aria-live="polite"></pre>
 
             <div class="console-footer">
-              <span>Click any module tab above to inspect live HLO / AST telemetry</span>
-              <a href="https://github.com/mrabhigyan" target="_blank" rel="noopener">7 Public Repos &nearr;</a>
+              <span>Click any module tab above to inspect live HLO / Rust / AST telemetry</span>
+              <a href="https://github.com/mrabhigyan" target="_blank" rel="noopener">11+ Public Repos &amp; OSS PRs &nearr;</a>
             </div>
           </div>
         </div>
@@ -285,9 +286,10 @@
           <h2>Flagship Engineering Systems</h2>
         </div>
         <div class="filter-bar" role="group" aria-label="Filter engineering systems">
-          <button class="f-btn active" data-filter="all">All Systems (7)</button>
+          <button class="f-btn active" data-filter="all">All Systems (10)</button>
           <button class="f-btn" data-filter="kernels">TPU &amp; LLM Pre-Training</button>
           <button class="f-btn" data-filter="evals">RL, MCP &amp; Agents</button>
+          <button class="f-btn" data-filter="rust">Rust &amp; Open-Source</button>
           <button class="f-btn" data-filter="security">Security &amp; Platforms</button>
         </div>
       </div>
@@ -403,7 +405,31 @@
           </div>
         </article>
 
-        <!-- 3. EvalForge-MCP -->
+        <!-- 3. QuasarVault (Rust + Post-Quantum WASM) -->
+        <article class="bento-card span-6 spotlight-card" data-cats="rust security">
+          <div class="card-meta">
+            <span class="badge badge-amber">NO_STD RUST · WASM · FIPS 204 ML-DSA-65</span>
+            <div class="ext-links">
+              <a href="https://mrabhigyan.github.io/quasar-vault/" target="_blank" rel="noopener">Live App &nearr;</a>
+              <a href="https://stellar.expert/explorer/testnet/contract/CAETMXWMOQGH6WTF5QZBFZBRWCAOVPJM73F46TQMV3R4J2PW2PF67RD3" target="_blank" rel="noopener">Testnet &nearr;</a>
+              <a href="https://github.com/mrabhigyan/quasar-vault" target="_blank" rel="noopener">GitHub &nearr;</a>
+            </div>
+          </div>
+          <h3>QuasarVault — Post-Quantum Rust/WASM Smart Treasury &amp; AI Guard</h3>
+          <p>
+            Built and deployed <strong><code>no_std</code> Rust Soroban WebAssembly</strong> smart contracts (<code>40.7 KB</code> optimized WASM;
+            <strong>9 verified Stellar Protocol 30 Testnet transactions</strong>; DoraHacks Full Orbit) paired with a TypeScript SDK &amp; live clearinghouse dashboard.
+          </p>
+          <ul class="bullet-list">
+            <li><strong>CAP-0087 Post-Quantum Auth:</strong> Enforces hybrid <code>Ed25519</code> / WebAuthn Passkey (<code>secp256r1</code>) + <strong>3,309-byte <code>NIST FIPS 204 ML-DSA-65</code></strong> lattice dual signatures in <code>__check_auth</code>.</li>
+            <li><strong>CAP-0084 Muxed Clearinghouse &amp; AI Guard:</strong> Encodes 64-bit <code>W...</code> virtual sub-accounts in a single contract and caps AI-agent session keys via a 2-of-3 multi-oracle 300 bps spread circuit breaker.</li>
+          </ul>
+          <div class="tag-row">
+            <span>Rust (no_std)</span><span>WebAssembly</span><span>TypeScript</span><span>FIPS 204 ML-DSA-65</span><span>Stellar Protocol 30</span>
+          </div>
+        </article>
+
+        <!-- 4. EvalForge-MCP -->
         <article class="bento-card span-6 spotlight-card" data-cats="evals security">
           <div class="card-meta">
             <span class="badge badge-amber">MCP JSON-RPC 2.0 · DOCKER SANDBOX</span>
@@ -514,6 +540,49 @@
             <span>Multi-Agent Systems</span><span>PyTorch</span><span>Emergent Communication</span><span>SQLite</span>
           </div>
         </article>
+
+        <!-- 9. ClawLattice-VL -->
+        <article class="bento-card span-6 spotlight-card" data-cats="security evals">
+          <div class="card-meta">
+            <span class="badge badge-cyan">NEMOTRON-3.5-VL · FORMAL LATTICE VERIFIER</span>
+            <div class="ext-links">
+              <a href="https://mrabhigyan.github.io/clawlattice-vl/" target="_blank" rel="noopener">Control Plane &nearr;</a>
+              <a href="https://github.com/mrabhigyan/clawlattice-vl" target="_blank" rel="noopener">GitHub &nearr;</a>
+            </div>
+          </div>
+          <h3>ClawLattice-VL — Multimodal Zero-Trust Lattice Policy Compiler</h3>
+          <p>
+            Zero-dependency Python policy compiler pairing <strong>NVIDIA Nemotron-3.5-Super-VL (120B MoE)</strong> on Nebius Token Factory
+            with a <strong>Knaster–Tarski Greatest Fixed-Point (<code>gfp</code>) 4D Capability Lattice Verifier</strong> and exact absorbing Markov chain
+            exfiltration solver (<code>P = 0.0000</code>), generating verified <strong>NVIDIA OpenShell &amp; NemoClaw</strong> sandboxes, SARIF 2.1.0, and 6-leaf SHA-256 Merkle proofs.
+          </p>
+          <div class="tag-row">
+            <span>Python (Zero-Dep)</span><span>Nemotron-3.5-VL</span><span>Knaster-Tarski Lattice</span><span>NVIDIA OpenShell</span><span>SHA-256 Merkle</span>
+          </div>
+        </article>
+
+        <!-- 10. Upstream Open-Source (comma.ai & Cognizant Agentic Web) -->
+        <article class="bento-card span-6 spotlight-card" data-cats="rust evals security">
+          <div class="card-meta">
+            <span class="badge badge-violet">UPSTREAM OPEN-SOURCE · MISRA C &amp; MULTI-AGENT</span>
+            <div class="ext-links">
+              <a href="https://github.com/commaai/opendbc/pull/4247" target="_blank" rel="noopener">comma.ai PR #4247 &nearr;</a>
+              <a href="https://github.com/cognizant-ai-labs/agentic-web/pull/372" target="_blank" rel="noopener">Agentic Web PR #372 &nearr;</a>
+              <a href="https://mrabhigyan.github.io/verdict-sla/" target="_blank" rel="noopener">VerdictSLA &nearr;</a>
+            </div>
+          </div>
+          <h3>Open-Source Contributions — comma.ai Automotive Safety &amp; Agentic Web</h3>
+          <p>
+            Contributed a 100 Hz CAN-bus <code>CarController</code> TX safety fuzzer (<a href="https://github.com/commaai/opendbc/pull/4247" target="_blank" rel="noopener"><code>commaai/opendbc#4247</code></a>)
+            validating actuator frames against <strong>MISRA C:2012 <code>libsafety</code> across 192 vehicle platforms</strong> (305 route tests, 100% branch coverage),
+            uncovering &amp; patching Ford Maverick/Mach-E (<code>ford.h</code>) and Volkswagen MEB lateral safety bugs; shipped
+            <strong>VerdictSLA</strong> (<a href="https://github.com/cognizant-ai-labs/agentic-web/pull/372" target="_blank" rel="noopener"><code>agentic-web#372</code></a>, 100% MVP 0.3 conformance)
+            and a multimodal Indic OCR-to-Speech digital scribe (<a href="https://github.com/Bodhan-AI/Bodhan-AI-Cookbook/pull/42" target="_blank" rel="noopener"><code>Bodhan-AI#42</code></a>).
+          </p>
+          <div class="tag-row">
+            <span>C (MISRA C:2012)</span><span>Python Fuzzing</span><span>CAN Bus Safety</span><span>Neuro SAN</span><span>Open-Source PRs</span>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -528,8 +597,8 @@
           <div class="v-card spotlight-card">
             <div class="v-head">
               <div>
-                <h3>Founding AI &amp; Software Engineer · <a href="https://indratos.com" target="_blank" rel="noopener">Indratos</a></h3>
-                <div class="v-org">Indratos Security Systems &amp; <a href="https://velmask.com/tools/" target="_blank" rel="noopener">Velmask Privacy Suite</a> (Independent AI R&amp;D · Registered Nov 2026)</div>
+                <h3>Founding AI &amp; Systems Engineer · <a href="https://indratos.com" target="_blank" rel="noopener">Indratos</a></h3>
+                <div class="v-org">Indratos Security Systems &amp; <a href="https://velmask.com/tools/" target="_blank" rel="noopener">Velmask Privacy Suite</a> (Independent AI &amp; Systems R&amp;D · Registered Dec 2026)</div>
               </div>
               <div class="v-right">
                 <span class="v-date">Jul 2023 – Present</span>
@@ -540,7 +609,7 @@
               Engineered zero-dependency external security diagnostics (<a href="https://indratos.com" target="_blank" rel="noopener">indratos.com</a>),
               10+ client-side AI PII-redaction and cryptographic utilities (<a href="https://velmask.com/tools/" target="_blank" rel="noopener">velmask.com/tools</a>)
               verified via Playwright zero-exfiltration E2E suites, Android Hardware Keystore + TURN-relayed WebRTC voice infrastructure,
-              and open-source PyTorch, JAX/XLA/Pallas, GRPO RL, and MCP evaluation systems.
+              and open-source PyTorch, JAX/XLA/Pallas, <code>no_std</code> Rust/WASM, GRPO RL, and MCP evaluation systems.
             </p>
           </div>
         </div>
@@ -624,14 +693,14 @@
 
         <div class="arsenal-card spotlight-card">
           <div class="arsenal-icon icon-emerald">03</div>
-          <h3>Systems Languages &amp; Full-Stack Architecture</h3>
-          <p>Python (Asyncio, AST, Typing), C++, C, TypeScript, JavaScript (ES6+), SQL (PostgreSQL, SQLite), FastAPI, RESTful APIs, Pydantic, Next.js, React.js, Tailwind CSS, Node.js, WebRTC (TURN/STUN Relays)</p>
+          <h3>Systems Languages &amp; Backend Architecture</h3>
+          <p>Python (Asyncio, AST, Typing), Rust (<code>no_std</code>, WebAssembly / WASM, Soroban SDK, Cargo), C++, C (MISRA C:2012, CAN-Bus Safety Fuzzing), TypeScript, JavaScript (ES6+), SQL (PostgreSQL, SQLite), FastAPI, RESTful &amp; JSON-RPC APIs, Pydantic, Next.js, React.js, Tailwind CSS, Node.js, WebRTC (TURN/STUN Relays)</p>
         </div>
 
         <div class="arsenal-card spotlight-card">
           <div class="arsenal-icon icon-amber">04</div>
-          <h3>Sandboxing, Cloud &amp; Zero-Trust Security</h3>
-          <p>Docker (Cgroups, Read-Only Rootfs, Air-Gapped Sandboxes), GitHub Actions CI/CD, Google Cloud TPU, AWS, Linux, Bash, Pytest, Unittest, Playwright E2E, Pinecone, OWASP, CSP Trusted Types, Constant-Time HMAC Auth, Android Hardware Keystore</p>
+          <h3>Cryptography, Formal Verification &amp; Sandboxing</h3>
+          <p>Post-Quantum &amp; Applied Crypto (NIST FIPS 204 ML-DSA-65, Ed25519, WebAuthn secp256r1, SHA-256 Merkle Trees, Constant-Time HMAC, Android Hardware Keystore), Knaster-Tarski Capability Lattices, Docker (Air-Gapped Cgroups), GitHub Actions CI/CD, Google Cloud TPU, AWS, Linux, Pytest, Playwright E2E, CSP Trusted Types</p>
         </div>
       </div>
     </section>

@@ -87,6 +87,13 @@
 <span class="t-dim">[SPMD Megatrn]</span> Row-parallel <span class="t-hi">lax.psum</span> vs all_gather &rarr; <span class="t-ok">2.49× cluster FLOP reduction</span>
 <span class="t-ok">✔ 18 / 18 Adversarial Rubric Runs Verified (6/6 Ref Pass · 6/6 Cheats Blocked)</span>`,
 
+    rust: `<span class="t-cmd">$ stellar contract build --package quasar-vault --profile release</span>
+<span class="t-dim">[no_std WASM ]</span> quasar_vault.wasm (27.9 KB) + quasar_price_guard.wasm (12.8 KB)
+<span class="t-dim">[CAP-0087 PQ ]</span> Hybrid Ed25519 / secp256r1 + <span class="t-hi">3,309B NIST FIPS 204 ML-DSA-65</span>
+<span class="t-dim">[CAP-0084 Mux]</span> Single contract routing <span class="t-ok">2^64 W... virtual sub-accounts</span> (0 child deploys)
+<span class="t-dim">[comma.ai OSS]</span> <span class="t-hi">opendbc PR #4247</span>: 100 Hz CAN TX fuzzer across <span class="t-ok">192 car platforms</span>
+<span class="t-ok">✔ 9 / 9 Stellar Protocol 30 ("Bell") Testnet Transactions Verified ★</span>`,
+
     mcp: `<span class="t-cmd">$ evalforge-mcp verify --suite all --sandbox docker-airgap</span>
 <span class="t-dim">[FastMCP RPC ]</span> 6 schema-validated agent tools online (JSON-RPC 2.0)
 <span class="t-dim">[Cgroup Cage ]</span> --network=none --read-only --memory=256m --pids-limit=64 (~28 ms/run)
