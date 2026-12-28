@@ -286,7 +286,7 @@
           <h2>Flagship Engineering Systems</h2>
         </div>
         <div class="filter-bar" role="group" aria-label="Filter engineering systems">
-          <button class="f-btn active" data-filter="all">All Systems (10)</button>
+          <button class="f-btn active" data-filter="all">All Systems (14)</button>
           <button class="f-btn" data-filter="kernels">TPU &amp; LLM Pre-Training</button>
           <button class="f-btn" data-filter="evals">RL, MCP &amp; Agents</button>
           <button class="f-btn" data-filter="rust">Rust &amp; Open-Source</button>
@@ -295,6 +295,96 @@
       </div>
 
       <div class="bento-grid" id="projects-grid">
+        <!-- NEW: TorchDoctor (GitHub Action + 26-Rule PyTorch/LLM AST & Pickle-RCE Scanner) -->
+        <article class="bento-card span-6 spotlight-card" data-cats="evals security kernels">
+          <div class="card-meta">
+            <span class="badge badge-emerald">GITHUB ACTION · 26-RULE AST · ZERO-EXEC PICKLE RCE</span>
+            <div class="ext-links">
+              <a href="https://github.com/mrabhigyan/torchdoctor" target="_blank" rel="noopener">GitHub &nearr;</a>
+            </div>
+          </div>
+          <h3>TorchDoctor — PyTorch, LLM &amp; Sklearn AST Bug, Data-Leakage &amp; Pickle-RCE Scanner</h3>
+          <p>
+            Zero-dependency static AST analyzer, surgical unified-diff auto-patcher (<code>--fix-diff</code>), and
+            <strong>zero-execution <code>.pt</code>/<code>.pkl</code> Pickle VM bytecode disassembler</strong> catching
+            <strong>26 silent ML, data-leakage, FP16-overflow, autograd VRAM-leak, and checkpoint RCE bugs</strong> across
+            <code>.py</code>, Jupyter <code>.ipynb</code>, and PyTorch checkpoints.
+          </p>
+          <ul class="bullet-list">
+            <li><strong>CI &amp; Agent Ready:</strong> Ships as a reusable <strong>GitHub Action</strong> exporting OASIS <code>SARIF 2.1.0</code> to GitHub Code Scanning, HMAC-SHA256 compliance attestations, and a <code>JSON-RPC 2.0</code> MCP server.</li>
+          </ul>
+          <div class="tag-row">
+            <span>Python AST</span><span>Pickle VM Forensics</span><span>GitHub Action</span><span>SARIF 2.1.0</span><span>MCP Server</span>
+          </div>
+        </article>
+
+        <!-- NEW: AegisML-Ops -->
+        <article class="bento-card span-6 spotlight-card" data-cats="kernels evals security">
+          <div class="card-meta">
+            <span class="badge badge-cyan">FEATURE STORE · GBDT · PAGED KV-CACHE · K8S MLOPS</span>
+            <div class="ext-links">
+              <a href="https://github.com/mrabhigyan/aegisml-serving-mlops" target="_blank" rel="noopener">GitHub &nearr;</a>
+            </div>
+          </div>
+          <h3>AegisML-Ops — Point-in-Time Feature Store, GBDT Reranker &amp; Speculative LLM Serving</h3>
+          <p>
+            End-to-end production ML &amp; LLM inference platform delivering <strong>100.0% AS-OF online/offline feature parity</strong>
+            (300 future-leakage rows blocked), a from-scratch <strong>2-stage Newton GBDT reranker (ROC-AUC 0.9573, NDCG@10 0.9553)</strong>,
+            and hardened Kubernetes HPA + Zero-Trust OIDC/SOC 2 gateway manifests.
+          </p>
+          <ul class="bullet-list">
+            <li><strong>High-Throughput LLM Serving:</strong> CoW <strong>PagedAttention KV-Cache (5.73× batch capacity)</strong>, lossless <strong>speculative decoding (3.76× net speedup, KL 0.0038)</strong>, and <strong>AWQ-INT4 (3.56× compression)</strong>.</li>
+          </ul>
+          <div class="tag-row">
+            <span>PagedAttention</span><span>Speculative Decode</span><span>AWQ-INT4</span><span>Newton GBDT</span><span>Kubernetes</span>
+          </div>
+        </article>
+
+        <!-- NEW: FlashGPU-CUDA-WebGPU -->
+        <article class="bento-card span-6 spotlight-card" data-cats="kernels">
+          <div class="card-meta">
+            <span class="badge badge-violet">NVIDIA CUDA WMMA · C++17 · WEBGPU (WGSL) · GLSL</span>
+            <div class="ext-links">
+              <a href="https://github.com/mrabhigyan/flashgpu-cuda-webgpu" target="_blank" rel="noopener">GitHub &nearr;</a>
+            </div>
+          </div>
+          <h3>FlashGPU-CUDA-WebGPU — Tensor-Core FlashAttention-2, C++17 &amp; WebGPU/GLSL Studio</h3>
+          <p>
+            Multi-target GPU compute &amp; graphics suite combining <strong>NVIDIA CUDA <code>nvcuda::wmma</code> 16×16×16 Tensor-Core GEMM</strong>,
+            warp-tiled <strong>Causal FlashAttention-2</strong>, and fused <strong>RMSNorm + RoPE</strong> with cross-platform
+            <strong>WebGPU (<code>WGSL</code>)</strong> compute and <strong>WebGL2 (<code>GLSL 300 es</code>)</strong> shaders.
+          </p>
+          <ul class="bullet-list">
+            <li><strong>Roofline &amp; Static Verifier:</strong> Eliminates 32-way shared-memory bank conflicts via XOR swizzling (<strong>32.0× bank speedup</strong>), cuts HBM bytes <strong>33.0×</strong> (<strong>84.6% A100 roofline</strong>), and blocks <strong>6/6</strong> barrier-deadlock &amp; host-fallback cheats.</li>
+          </ul>
+          <div class="tag-row">
+            <span>CUDA C++17</span><span>WMMA Tensor Cores</span><span>WebGPU WGSL</span><span>GLSL 300 es</span><span>Roofline</span>
+          </div>
+        </article>
+
+        <!-- NEW: CausalPulse & ArchSpec-AI -->
+        <article class="bento-card span-6 spotlight-card" data-cats="evals">
+          <div class="card-meta">
+            <span class="badge badge-amber">CUPED A/B · CONFORMAL FORECAST · STRANGLER-FIG · OPENXML</span>
+            <div class="ext-links">
+              <a href="https://github.com/mrabhigyan/causalpulse-analytics" target="_blank" rel="noopener">CausalPulse &nearr;</a>
+              <a href="https://github.com/mrabhigyan/archspec-ai-evaluator" target="_blank" rel="noopener">ArchSpec-AI &nearr;</a>
+            </div>
+          </div>
+          <h3>CausalPulse &amp; ArchSpec-AI — Statistical Decision Science, EMR Audit &amp; Zero-Downtime Architecture</h3>
+          <p>
+            Paired decision-science &amp; architecture suites: <strong>CausalPulse</strong> delivers <strong>55.8% CUPED variance reduction</strong>,
+            always-valid <code>mSPRT</code>, <strong>-40.9% RMSE split-conformal forecasting</strong>, and 16-case inpatient EMR
+            <code>ICD-10-CM</code>/<code>MS-DRG</code> auditing; <strong>ArchSpec-AI</strong> verifies <strong>0 ms-downtime</strong> 5-phase Strangler-Fig dual-write migrations.
+          </p>
+          <ul class="bullet-list">
+            <li><strong>Native ECMA-376 OpenXML Engines:</strong> Programmatically audits and reconstructs live-formula Excel (<code>.xlsx</code>), Action-Title PowerPoint (<code>.pptx</code>), and RFC-grade Word (<code>.docx</code>) deliverables to <strong>100/100</strong>.</li>
+          </ul>
+          <div class="tag-row">
+            <span>CUPED &amp; mSPRT</span><span>Conformal P10-P90</span><span>ICD-10-CM / DRG</span><span>OpenXML</span><span>MCP</span>
+          </div>
+        </article>
+
         <!-- 1. SPOTLIGHT FULL-WIDTH SPLIT CARD: XLA-Pallas-Perf-Bench -->
         <article class="bento-card span-12 spotlight-card featured-split" data-cats="kernels evals">
           <div class="feat-content">
@@ -709,9 +799,9 @@
     <section id="contact" class="section container">
       <div class="contact-banner spotlight-card">
         <div>
-          <span class="kicker">// 05 · DIRECT COLLABORATION</span>
+          <span class="kicker">// 05 · DIRECT COLLABORATION &amp; INDRATOS B2B SPRINTS</span>
           <h2>Ready to Ship Frontier AI, Kernel &amp; Security Systems.</h2>
-          <p>Available full-time (40+ hrs/week, Remote) for LLM performance engineering, RL post-training &amp; evaluation infrastructure, and high-reliability backend systems.</p>
+          <p>Available for senior remote AI/ML, GPU/Kernel &amp; Systems roles — plus fixed-price B2B sprints via <a href="https://indratos.com" target="_blank" rel="noopener" style="color:#38bdf8;">Indratos</a> (Custom RLVR/MCP Agent Eval Harnesses, PyTorch/LLM Leakage &amp; Pickle-RCE Audits, and GPU Roofline Tuning).</p>
         </div>
         <div class="contact-actions">
           <a href="mailto:singhabhigyankumar@gmail.com" class="btn btn-primary-glow">
