@@ -330,4 +330,217 @@
   }
   wireCopyBtn("hero-copy-email");
   wireCopyBtn("footer-copy-email");
+
+  // 8. TENSORPASS AI CONNECT PORTFOLIO TOOLS & CUSTOM RESULT CARDS
+  const PORTFOLIO_SYSTEMS = [
+    {
+      name: "TorchDoctor AI Studio (TensorPass AI Connect)",
+      category: "mcp",
+      highlights: "Zero-key Next.js 16 + React 19 PyTorch/LLM diagnostic workbench on @tensorpass/aiconnect v0.1.30 with stateless Streamable HTTP /api/mcp, SEP-2127 discovery, ask-mode tool approval + IDEMPOTENCY_KEY_META, and OpenAI SDK via aiconnect.fetch.",
+      url: "https://github.com/mrabhigyan/torchdoctor-aiconnect"
+    },
+    {
+      name: "TorchDoctor (26-Rule AST & Pickle-RCE Scanner)",
+      category: "security",
+      highlights: "Zero-dependency Python AST analyzer, --fix-diff auto-patcher, zero-execution .pt/.pkl Pickle VM disassembler, GitHub Marketplace Action (SARIF 2.1.0), and JSON-RPC 2.0 MCP server.",
+      url: "https://github.com/mrabhigyan/torchdoctor"
+    },
+    {
+      name: "XLA-Pallas-Perf-Bench (Cloud TPU Mosaic & MLA)",
+      category: "kernels",
+      highlights: "(8, 128)-aligned Pallas VMEM RMSNorm (0.00e+00 err) & 2D VREG Causal FlashAttention (5.96e-7 err), plus matrix-absorbed DeepSeek-V2 MLA JAX JIT cutting XLA HLO FLOPs 53.4x (up to 29.2x faster).",
+      url: "https://github.com/mrabhigyan/xla-pallas-perf-bench"
+    },
+    {
+      name: "EvalForge-MCP (Sandboxed Agent Verifier)",
+      category: "mcp",
+      highlights: "FastMCP JSON-RPC 2.0 server with 6 agent tools, --network=none Docker cgroup sandbox (~28 ms), and 17 AST anti-reward-hacking rules blocking 20/20 cheating patches across 60 rollouts.",
+      url: "https://github.com/mrabhigyan/evalforge-mcp"
+    },
+    {
+      name: "MedSLM (47M Biomedical LLM Pre-Trained From Scratch)",
+      category: "llm",
+      highlights: "Pre-trained 47M LLaMA, GPT-2, and DeepSeek-V2 MLA Transformers on 903.7M PubMed/PMC tokens in 5.7 GPU-hours (16.17 PPL; 6.4x MLA KV compression; 66.9% clean PubMedQA).",
+      url: "https://github.com/mrabhigyan/Medical_SLM"
+    },
+    {
+      name: "AegisML-Ops (Feature Store, GBDT & Speculative Serving)",
+      category: "llm",
+      highlights: "100% AS-OF point-in-time parity, Newton GBDT reranker (NDCG@10 0.9553), CoW PagedAttention (5.73x batch), speculative decoding (3.76x speedup), and AWQ-INT4.",
+      url: "https://github.com/mrabhigyan/aegisml-serving-mlops"
+    },
+    {
+      name: "FlashGPU-CUDA-WebGPU",
+      category: "kernels",
+      highlights: "CUDA C++17 nvcuda::wmma Tensor-Core GEMM, warp-tiled FlashAttention-2 (33x fewer HBM bytes, 84.6% A100 roofline), XOR bank-conflict-free swizzling, and WebGPU WGSL shaders.",
+      url: "https://github.com/mrabhigyan/flashgpu-cuda-webgpu"
+    },
+    {
+      name: "QuasarVault (Post-Quantum Rust/WASM Treasury)",
+      category: "rust",
+      highlights: "40.7 KB no_std Rust Soroban WASM contracts enforcing hybrid Ed25519/WebAuthn + 3,309-byte NIST FIPS 204 ML-DSA-65 signatures (9 verified Stellar Protocol 30 Testnet txs).",
+      url: "https://github.com/mrabhigyan/quasar-vault"
+    },
+    {
+      name: "comma.ai opendbc#4247 & Agentic Web#372",
+      category: "rust",
+      highlights: "100 Hz CAN-bus CarController TX safety fuzzer across 192 vehicle platforms against MISRA C:2012 libsafety (patched Ford & VW MEB bugs), plus Cognizant Agentic Web VerdictSLA.",
+      url: "https://github.com/commaai/opendbc/pull/4247"
+    },
+    {
+      name: "Indratos & Velmask Zero-Exfiltration Security Suite",
+      category: "security",
+      highlights: "Founder at indratos.com & velmask.com/tools — CSP Trusted Types air-gapped client-side AI PII redaction verified with Playwright zero-exfiltration E2E suites.",
+      url: "https://indratos.com"
+    }
+  ];
+
+  const chatEl = document.getElementById("portfolio-ai-chat");
+  if (chatEl) {
+    chatEl.tools = {
+      async listTools() {
+        return [
+          {
+            name: "search_engineering_systems",
+            description: "Search Abhigyan Kumar Singh's flagship engineering repositories and open-source work by keyword or category (kernels, mcp, rust, security, llm).",
+            inputSchema: {
+              type: "object",
+              properties: {
+                query: { type: "string", description: "Optional keyword such as TensorPass, TorchDoctor, Pallas, MLA, Rust, or MCP." },
+                category: {
+                  type: "string",
+                  enum: ["all", "kernels", "mcp", "rust", "security", "llm"],
+                  description: "Optional domain filter."
+                }
+              }
+            }
+          },
+          {
+            name: "simulate_mla_roofline",
+            description: "Compute BF16 KV-cache compression, XLA decode FLOP savings, and Cloud TPU v6e-1 HBM latency floor for MedSLM-MLA, and update the live simulator on the page.",
+            inputSchema: {
+              type: "object",
+              properties: {
+                batchSize: { type: "integer", minimum: 1, maximum: 64, description: "Batch size B (1 to 64)." },
+                seqLen: { type: "integer", minimum: 512, maximum: 32768, description: "Cached sequence length S in tokens (512 to 32768)." }
+              },
+              required: ["batchSize", "seqLen"]
+            }
+          },
+          {
+            name: "get_candidate_profile",
+            description: "Return Abhigyan Kumar Singh's verified research credentials (ISI Kolkata, IIT Indore, BIT Mesra), Indratos leadership, and contact links.",
+            inputSchema: { type: "object", properties: {} }
+          }
+        ];
+      },
+      async callTool(name, args) {
+        if (name === "search_engineering_systems") {
+          const q = String((args && args.query) || "").trim().toLowerCase();
+          const cat = String((args && args.category) || "all").toLowerCase();
+          const hits = PORTFOLIO_SYSTEMS.filter((item) => {
+            const catOk = cat === "all" || !cat || item.category === cat;
+            const qOk = !q || `${item.name} ${item.category} ${item.highlights}`.toLowerCase().includes(q);
+            return catOk && qOk;
+          });
+          return JSON.stringify(hits.length ? hits : PORTFOLIO_SYSTEMS.slice(0, 5));
+        }
+        if (name === "simulate_mla_roofline") {
+          const B = Math.max(1, Math.min(64, Number((args && args.batchSize) || 16)));
+          const S = Math.max(512, Math.min(32768, Number((args && args.seqLen) || 2048)));
+          if (batchInput && seqInput) {
+            batchInput.value = String(B);
+            seqInput.value = String(Math.round(S / 512) * 512);
+            updateSimulator();
+          }
+          const layers = 12, H = 8, Dn = 64, Dv = 64, Dc = 128, Dr = 32;
+          const stdKvMB = (B * S * layers * (2 * H * Dn) * 2) / (1024 * 1024);
+          const mlaKvMB = (B * S * layers * (Dc + Dr) * 2) / (1024 * 1024);
+          const softmaxMask = 26 * B * H * S;
+          const naiveGflops = (2 * B * S * H * Dc * (Dn + Dv) + 2 * B * H * S * (Dn + Dr + Dv) + softmaxMask) / 1e9;
+          const absGflops = (2 * B * H * Dc * (Dn + Dv) + 2 * B * H * S * (Dc + Dr + Dc) + softmaxMask) / 1e9;
+          const streamBytes = B * S * (Dc + Dr) * 2 + H * Dc * (Dn + Dv) * 2;
+          const tpuV6eUs = (streamBytes / 1600e9) * 1e6;
+          return JSON.stringify({
+            batchSize: B,
+            seqLen: S,
+            standardKvCacheMB: Number(stdKvMB.toFixed(2)),
+            mlaKvCacheMB: Number(mlaKvMB.toFixed(2)),
+            kvCompressionRatio: "6.40x",
+            unabsorbedDecodeGflops: Number(naiveGflops.toFixed(3)),
+            absorbedDecodeGflops: Number(absGflops.toFixed(3)),
+            flopReductionRatio: `${(naiveGflops / absGflops).toFixed(1)}x`,
+            tpuV6eLayerFloorUs: Number(tpuV6eUs.toFixed(1))
+          });
+        }
+        if (name === "get_candidate_profile") {
+          return JSON.stringify({
+            name: "Abhigyan Kumar Singh",
+            github: "https://github.com/mrabhigyan",
+            portfolio: "https://mrabhigyan.github.io",
+            email: "singhabhigyankumar@gmail.com",
+            roles: [
+              "Founding AI & Systems Engineer at Indratos (indratos.com) & Velmask (velmask.com)",
+              "ML & AI Research Intern at Indian Statistical Institute (ISI), Kolkata — Grade: Excellent",
+              "Network & Web Security Research Intern at IIT Indore",
+              "B.Tech in Information Technology at BIT Mesra (7.98 / 10.0 CGPA)"
+            ],
+            coreStrengths: [
+              "TensorPass AI Connect & Model Context Protocol (Streamable HTTP MCP, SEP-2127, AST sandboxes)",
+              "Cloud TPU Pallas / JAX / XLA StableHLO & CUDA C++17 Tensor-Core Kernels",
+              "PyTorch LLM Pre-Training (903.7M tokens), GRPO RL, & Silent ML Bug Detection (TorchDoctor)",
+              "no_std Rust WebAssembly Post-Quantum Cryptography & MISRA C Safety Fuzzing (comma.ai)"
+            ]
+          });
+        }
+        throw new Error(`Unknown tool: ${name}`);
+      }
+    };
+
+    chatEl.renderToolResults = (turn) => {
+      const box = document.createElement("div");
+      box.className = "ak-ai-cards";
+      for (const entry of turn.tools || []) {
+        if (!entry.result) continue;
+        try {
+          const parsed = JSON.parse(entry.result);
+          if (entry.call.name === "search_engineering_systems" && Array.isArray(parsed)) {
+            for (const item of parsed.slice(0, 3)) {
+              const card = document.createElement("div");
+              card.className = "ak-ai-card";
+              const title = document.createElement("strong");
+              title.textContent = item.name;
+              const desc = document.createElement("p");
+              desc.textContent = item.highlights;
+              card.append(title, desc);
+              box.append(card);
+            }
+          } else if (entry.call.name === "simulate_mla_roofline" && parsed.flopReductionRatio) {
+            const card = document.createElement("div");
+            card.className = "ak-ai-card";
+            const title = document.createElement("strong");
+            title.textContent = `Live Simulator Updated (B=${parsed.batchSize}, S=${parsed.seqLen})`;
+            const desc = document.createElement("p");
+            desc.textContent = `KV Cache: ${parsed.standardKvCacheMB} MB -> ${parsed.mlaKvCacheMB} MB (${parsed.kvCompressionRatio}) · Decode FLOPs: ${parsed.unabsorbedDecodeGflops} -> ${parsed.absorbedDecodeGflops} GFLOPs (${parsed.flopReductionRatio} cut) · TPU v6e Floor: ${parsed.tpuV6eLayerFloorUs} us`;
+            card.append(title, desc);
+            box.append(card);
+          }
+        } catch (_e) {
+          // Ignore non-JSON tool error text
+        }
+      }
+      return box.childElementCount ? box : null;
+    };
+  }
+
+  const openAiBtn = document.getElementById("open-ai-assistant");
+  if (openAiBtn && chatEl) {
+    openAiBtn.addEventListener("click", () => {
+      if (typeof chatEl.show === "function") {
+        chatEl.show();
+      } else {
+        chatEl.setAttribute("open", "");
+      }
+    });
+  }
 })();

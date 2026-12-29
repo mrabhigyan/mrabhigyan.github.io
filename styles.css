@@ -1170,3 +1170,44 @@ input[type="range"] {
     text-align: left;
   }
 }
+
+
+/* TENSORPASS AI CONNECT THEME TOKENS & TOOL CARDS */
+:root {
+  --aic-bg: #080d1e;
+  --aic-surface: #0f172e;
+  --aic-border: rgba(56, 189, 248, 0.25);
+  --aic-text: #f1f5f9;
+  --aic-muted: #94a3b8;
+  --aic-accent: #38bdf8;
+  --aic-accent-contrast: #040916;
+  --aic-radius: 14px;
+}
+
+.ak-ai-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.ak-ai-card {
+  background: rgba(11, 19, 38, 0.92);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-radius: 10px;
+  padding: 9px 11px;
+  font-size: 0.78rem;
+  color: #e2e8f0;
+}
+
+.ak-ai-card strong {
+  display: block;
+  color: #7dd3fc;
+  margin-bottom: 3px;
+}
+
+.ak-ai-card p {
+  margin: 0;
+  color: #cbd5e1;
+  line-height: 1.42;
+}

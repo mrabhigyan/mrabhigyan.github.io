@@ -47,6 +47,9 @@
           <span class="live-dot"></span>
           Open to Frontier Roles
         </span>
+        <button type="button" id="open-ai-assistant" class="btn btn-sm btn-primary-glow" aria-label="Ask AI Assistant powered by TensorPass">
+          <span>✦ Ask AI</span>
+        </button>
         <a href="https://github.com/mrabhigyan" target="_blank" rel="noopener" class="btn btn-sm btn-glass" aria-label="GitHub Profile">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.1.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
           <span>@mrabhigyan</span>
@@ -286,7 +289,7 @@
           <h2>Flagship Engineering Systems</h2>
         </div>
         <div class="filter-bar" role="group" aria-label="Filter engineering systems">
-          <button class="f-btn active" data-filter="all">All Systems (14)</button>
+          <button class="f-btn active" data-filter="all">All Systems (15)</button>
           <button class="f-btn" data-filter="kernels">TPU &amp; LLM Pre-Training</button>
           <button class="f-btn" data-filter="evals">RL, MCP &amp; Agents</button>
           <button class="f-btn" data-filter="rust">Rust &amp; Open-Source</button>
@@ -295,6 +298,28 @@
       </div>
 
       <div class="bento-grid" id="projects-grid">
+        <!-- NEW: TorchDoctor AI Studio on TensorPass AI Connect -->
+        <article class="bento-card span-6 spotlight-card" data-cats="evals security kernels">
+          <div class="card-meta">
+            <span class="badge badge-cyan">TENSORPASS AI CONNECT · STATELESS MCP · SEP-2127</span>
+            <div class="ext-links">
+              <a href="https://github.com/mrabhigyan/torchdoctor-aiconnect" target="_blank" rel="noopener">GitHub &nearr;</a>
+            </div>
+          </div>
+          <h3>TorchDoctor AI Studio — Zero-Key PyTorch &amp; LLM Auditor on TensorPass AI Connect</h3>
+          <p>
+            Architected &amp; built by <strong>Abhigyan Kumar Singh</strong>: full-stack Next.js 16 + React 19 diagnostic workbench running on each visitor&rsquo;s own AI subscription via
+            <strong><code>@tensorpass/aiconnect</code></strong>, pairing a stateless Streamable HTTP <strong>MCP server (<code>/api/mcp</code>)</strong>
+            and <strong>SEP-2127 AI Catalog discovery</strong> with in-browser <code>new OpenAI(client.sdkOptions)</code> auto-patch streaming.
+          </p>
+          <ul class="bullet-list">
+            <li><strong>Hardened End-to-End:</strong> Ask-mode tool approval + <code>IDEMPOTENCY_KEY_META</code> deduplication, <code>checkToolResult()</code> guard policy, IPv6 <code>/64</code> rate limiting, and verified clean under TensorPass <code>mcp-check</code> &amp; <code>pentest</code>.</li>
+          </ul>
+          <div class="tag-row">
+            <span>TensorPass AI Connect</span><span>Streamable HTTP MCP</span><span>Next.js 16</span><span>aiconnect.fetch</span><span>SEP-2127</span>
+          </div>
+        </article>
+
         <!-- NEW: TorchDoctor (GitHub Action + 26-Rule PyTorch/LLM AST & Pickle-RCE Scanner) -->
         <article class="bento-card span-6 spotlight-card" data-cats="evals security kernels">
           <div class="card-meta">
@@ -833,6 +858,23 @@
     </div>
   </footer>
 
+  <aiconnect-chat
+    id="portfolio-ai-chat"
+    variant="popup"
+    heading="Abhigyan Kumar Singh · Systems AI"
+    launcher-label="Ask AI"
+    intro="Built by Abhigyan Kumar Singh on TensorPass AI Connect — runs on your own AI Wallet, TensorPass, or OpenRouter account with live portfolio & MLA roofline tools."
+    placeholder="Ask about Cloud TPU Pallas kernels, TorchDoctor, MCP sandboxes, or run an MLA roofline sim…"
+    suggestions='["Search Abhigyan&#39;s MCP and PyTorch security projects","Simulate MLA decode roofline at batch 32 and seq 8192","Summarize Abhigyan&#39;s ISI Kolkata, Rust WASM, and comma.ai work"]'
+    tool-labels='{"search_engineering_systems":"Searching flagship systems","simulate_mla_roofline":"Running XLA MLA roofline model","get_candidate_profile":"Reading engineering credentials"}'
+    credit
+    system="You are the engineering portfolio assistant for Abhigyan Kumar Singh (@mrabhigyan). Always call search_engineering_systems, simulate_mla_roofline, or get_candidate_profile before answering questions about his projects, benchmarks, MLA roofline numbers, or credentials. Base every metric and repository link strictly on tool outputs."
+  ></aiconnect-chat>
+
   <script src="./app.js"></script>
+  <script
+    src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js"
+    defer
+  ></script>
 </body>
 </html>
