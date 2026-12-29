@@ -336,8 +336,8 @@
     {
       name: "TorchDoctor AI Studio (TensorPass AI Connect)",
       category: "mcp",
-      highlights: "Zero-key Next.js 16 + React 19 PyTorch/LLM diagnostic workbench on @tensorpass/aiconnect v0.1.30 with stateless Streamable HTTP /api/mcp, SEP-2127 discovery, ask-mode tool approval + IDEMPOTENCY_KEY_META, and OpenAI SDK via aiconnect.fetch.",
-      url: "https://github.com/mrabhigyan/torchdoctor-aiconnect"
+      highlights: "Live at mrabhigyan.github.io/torchdoctor-aiconnect/ — Zero-key Next.js 16 + React 19 PyTorch/LLM diagnostic workbench on @tensorpass/aiconnect v0.1.30 with stateless Streamable HTTP /api/mcp, SEP-2127 discovery, ask-mode tool approval + IDEMPOTENCY_KEY_META, and OpenAI SDK via aiconnect.fetch.",
+      url: "https://mrabhigyan.github.io/torchdoctor-aiconnect/"
     },
     {
       name: "TorchDoctor (26-Rule AST & Pickle-RCE Scanner)",
